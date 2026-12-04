@@ -1,0 +1,31 @@
+[package]
+name = "ai2cdr"
+version = "0.1.0"
+edition = "2024"
+description = "Convert Adobe Illustrator (.ai) files to CorelDRAW (.cdr) for laser cutting"
+license = "MIT"
+repository = "https://github.com/flavio-fernandes/ai2cdr"
+
+[dependencies]
+anyhow = "1.0.105"
+lopdf = "0.48.0"
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+eframe = { version = "0.38.0", optional = true }
+rfd = { version = "0.18.0", optional = true }
+
+[features]
+gui = ["dep:eframe", "dep:rfd"]
+
+[[bin]]
+name = "ai2cdr"
+path = "src/main.rs"
+
+[[bin]]
+name = "ai2cdr-app"
+path = "src/gui.rs"
+required-features = ["gui"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

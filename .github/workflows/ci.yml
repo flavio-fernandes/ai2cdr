@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test
+        run: cargo test --release
+      - name: Check the output with libcdr (the CorelDRAW reader used by Inkscape and LibreOffice)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libcdr-tools
+          mkdir -p out
+          AI2CDR_TEST_DUMP=out cargo test --release -q converts
+          cdr2raw out/synthetic.cdr | grep -c drawPath | grep -qx 4
+
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+      - name: Build app
+        run: scripts/build-mac-app.sh

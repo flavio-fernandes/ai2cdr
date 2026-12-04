@@ -1,0 +1,5 @@
+/target
+*.cdr
+*.preview.svg
+.DS_Store
+/dist
