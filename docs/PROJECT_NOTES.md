@@ -13,8 +13,8 @@ driven by CorelDRAW 2021. `ai2cdr` is a Rust Mac app (Apple Silicon) + CLI that 
 - GitHub: CI green on Linux and macOS (macos-latest = macOS 26 arm64). Every push to main
   builds `AI-to-CDR-macOS-arm64.dmg` (drag-to-Applications window, app icon) and `.zip`,
   attached to the CI run as an artifact.
-- Next: Gute pushes tag `v0.1.0` (Claude's session can push branches but tag pushes get
-  403) -> Release workflow publishes .dmg, .zip and CLI tarball.
+- v0.1.0 released 2026-12-04: https://github.com/flavio-fernandes/ai2cdr/releases/tag/v0.1.0
+  (.dmg, .zip, CLI tarball). Next: Iza tests a converted file in CorelDRAW 2021 on the laser.
 
 ## Access
 - Claude GitHub App is installed on the repo: Claude can push branches/commits and read CI.
