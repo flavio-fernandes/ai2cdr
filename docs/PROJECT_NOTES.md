@@ -10,14 +10,15 @@ driven by CorelDRAW 2021. `ai2cdr` is a Rust Mac app (Apple Silicon) + CLI that 
   .cdr CorelDRAW itself produced from that file (points, node types, colors, outline widths,
   bounding boxes). libcdr opens it; renders identical to the original.
 - Not yet verified in real CorelDRAW 2021 (needs Iza / the laser PC).
-- GitHub: code pushed, metadata set. CI `test` job green. `mac` job failed only because the
-  `macos-14` runner was retired (2026-11-02); fixed locally (`macos-latest`, checkout v6,
-  app zip uploaded as a CI artifact) in commit efdcb2b, not pushed yet.
-- Next: push efdcb2b, confirm mac job green, then tag `v0.1.0` to publish the release.
+- GitHub: CI green on Linux and macOS (macos-latest = macOS 26 arm64). Every push to main
+  builds `AI-to-CDR-macOS-arm64.dmg` (drag-to-Applications window, app icon) and `.zip`,
+  attached to the CI run as an artifact.
+- Next: Gute pushes tag `v0.1.0` (Claude's session can push branches but tag pushes get
+  403) -> Release workflow publishes .dmg, .zip and CLI tarball.
 
 ## Access
-- Claude can push only after the Claude GitHub App is installed on the repo
-  (https://github.com/apps/claude/installations/select_target, select `ai2cdr`).
+- Claude GitHub App is installed on the repo: Claude can push branches/commits and read CI.
+- Tag pushes from Claude's session are refused (403): Gute pushes release tags.
 - Repo settings (description, topics, features) can't be changed from a Claude session;
   use `gh repo edit` locally (scripts/publish-to-github.sh does it).
 
