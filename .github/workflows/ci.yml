@@ -4,12 +4,13 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
       - name: Test
         run: cargo test --release
@@ -21,11 +22,17 @@ jobs:
           cdr2raw out/synthetic.cdr | grep -c drawPath | grep -qx 4
 
   mac:
-    runs-on: macos-14
+    runs-on: macos-latest  # Apple Silicon (arm64); a fixed version like macos-14 gets retired
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-darwin
       - name: Build app
         run: scripts/build-mac-app.sh
+      - name: Keep the app so it can be tried before a release
+        uses: actions/upload-artifact@v7
+        with:
+          name: AI-to-CDR-macOS-arm64
+          path: dist/AI-to-CDR-macOS-arm64.zip
+          if-no-files-found: error
