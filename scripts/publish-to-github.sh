@@ -93,7 +93,7 @@ run gh repo edit "$REPO" \
 
 if [[ -n "$tag" ]]; then
     echo "== 4. tag"
-    if git -C "$dir" rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+    if git -C "$dir" rev-parse -q --verify "refs/tags/$tag" >/dev/null 2>&1; then
         echo "tag $tag already exists locally"
     else
         run git -C "$dir" tag -a "$tag" -m "AI to CDR $tag"
