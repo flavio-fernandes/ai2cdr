@@ -8,9 +8,9 @@ file appears next to each one. There's also a command line tool.
 
 ## Install (Mac)
 
-1. Download **`AI-to-CDR-macOS-arm64.zip`** from the
+1. Download **`AI-to-CDR-macOS-arm64.dmg`** from the
    [latest release](https://github.com/flavio-fernandes/ai2cdr/releases/latest).
-2. Unzip it and drag **AI to CDR** into your Applications folder.
+2. Open it and drag **AI to CDR** onto the **Applications** folder in the window.
 3. The first time, macOS blocks it because the app is not from the App Store or a
    registered Apple developer. Open it once, then go to
    **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
@@ -91,10 +91,12 @@ If a file doesn't open in CorelDRAW, please
 cargo test
 cargo build --release                  # command line tool: target/release/ai2cdr
 cargo build --release --features gui   # desktop app: target/release/ai2cdr-app
-scripts/build-mac-app.sh               # on a Mac: dist/AI-to-CDR-macOS-arm64.zip
+scripts/build-mac-app.sh               # on a Mac: dist/AI-to-CDR-macOS-arm64.dmg (+ .zip)
+python3 tools/make_art.py              # regenerate the icon and .dmg background
 ```
 
-Pushing a `v*` tag builds the Mac app on GitHub Actions and attaches it to a release.
+Every push to `main` builds the Mac app on GitHub Actions; the `.dmg` and `.zip` are
+attached to the CI run. Pushing a `v*` tag publishes them as a GitHub release.
 
 ## License
 

@@ -8,6 +8,8 @@
     <string>AI to CDR</string>
     <key>CFBundleExecutable</key>
     <string>ai2cdr-app</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>io.github.flavio-fernandes.ai2cdr</string>
     <key>CFBundleInfoDictionaryVersion</key>

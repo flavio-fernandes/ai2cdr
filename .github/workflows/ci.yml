@@ -30,9 +30,11 @@ jobs:
           targets: aarch64-apple-darwin
       - name: Build app
         run: scripts/build-mac-app.sh
-      - name: Keep the app so it can be tried before a release
+      - name: Keep the .dmg and .zip so they can be tried before a release
         uses: actions/upload-artifact@v7
         with:
           name: AI-to-CDR-macOS-arm64
-          path: dist/AI-to-CDR-macOS-arm64.zip
+          path: |
+            dist/AI-to-CDR-macOS-arm64.dmg
+            dist/AI-to-CDR-macOS-arm64.zip
           if-no-files-found: error
