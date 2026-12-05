@@ -65,7 +65,8 @@ if [[ $meta_only -eq 0 ]]; then
         echo "already a git clone: $dir"
     else
         [[ -f "$bundle" ]] || { echo "bundle not found: $bundle" >&2; exit 1; }
-        run git bundle verify "$bundle"
+        # list-heads works outside a repo (verify does not)
+        run git bundle list-heads "$bundle"
         run mkdir -p "$(dirname "$dir")"
         run git clone -b main "$bundle" "$dir"
     fi
